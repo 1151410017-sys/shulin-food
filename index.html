@@ -1,0 +1,2639 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="showroom">
+  <title>泰山美食導覽｜五大生活圈 25 家必吃與 YouBike 一日慢旅</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces — Modern Minimalist Light Blue & Soft Gray-White */
+      --background: #f6f9fc;
+      --surface-card: #ffffff;
+      --surface-container-low: #edf4fa;
+      --surface-container: #dfeaf4;
+      --surface-container-high: #cfe0ef;
+
+      /* Ink */
+      --on-surface: #132230;
+      --on-surface-variant: #4a6176;
+
+      /* Rules */
+      --outline: #bed1e2;
+      --outline-variant: #dae7f2;
+
+      /* Accents */
+      --primary: #0070b8;
+      --primary-hover: #005c98;
+      --on-primary: #ffffff;
+      --primary-container: #dff0fc;
+      --on-primary-container: #004c7d;
+      --secondary: #0f766e;
+      --secondary-container: #dcf4f1;
+      --on-secondary-container: #0a514b;
+      --tertiary: #132230;
+      --error: #c81e1e;
+      --on-error: #ffffff;
+      --error-container: #fee2e2;
+      --on-error-container: #991b1b;
+
+      /* Semantic */
+      --positive: #0f766e;
+      --warning: #b45309;
+      --warning-container: #fef3c7;
+      --on-warning-container: #78350f;
+      --focus: #0070b8;
+
+      /* Data & SVG illustration tokens */
+      --data-1: #0070b8;
+      --data-2: #0f766e;
+      --data-3: #3b82f6;
+      --data-4: #64748b;
+      --data-context: #b5c9db;
+      --sky-light: #e5f2fc;
+      --sky-mid: #c5e1f7;
+      --dish-warm: #e69d45;
+      --dish-crust: #c46b28;
+      --dish-herb: #2e8b6e;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans TC', 'Inter Tight', sans-serif;
+      --font-body: 'Noto Sans TC', 'Inter', sans-serif;
+      --font-label: 'Noto Sans TC', 'Inter', sans-serif;
+      --font-num: 'Inter Tight', 'Noto Sans TC', sans-serif;
+
+      /* Shape */
+      --rounded: 9999px;
+      --rounded-md: 0.75rem;
+      --rounded-lg: 1.25rem;
+      --rounded-full: 9999px;
+
+      /* Type scale (Dashboard / Explorer) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.08rem + 0.65vw, 1.625rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.78rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Effects */
+      --headline-tracking: -0.02em;
+      --figure-tracking: -0.025em;
+      --tile-shadow-rest: 0 2px 10px rgb(12 52 88 / 0.04);
+      --tile-shadow-hover: 0 14px 32px rgb(0 82 140 / 0.11);
+      --modal-shadow: 0 24px 64px rgb(10 30 50 / 0.22);
+      --modal-backdrop: rgb(15 35 55 / 0.45);
+      --chevron: " \203A";
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 400ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Centered Headline Stack (Showroom treatment #1) */
+    .hero-header {
+      text-align: center;
+      padding-block: var(--space-xl) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .eyebrow-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      letter-spacing: 0;
+    }
+    .hero-header h1 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: var(--headline-tracking);
+      color: var(--on-surface);
+      max-width: 24ch;
+    }
+    .hero-lede {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+      font-size: var(--subhead-size);
+      line-height: 1.6;
+    }
+
+    /* Key Figures Strip (Showroom treatment #2: borderless rounded tiles) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .tile {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+    }
+    .tile.figure {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--space-xs);
+      padding: var(--space-lg) var(--space-md);
+    }
+    .tile.figure .label {
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+    .tile.figure .value {
+      font-family: var(--font-num);
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      font-weight: 700;
+      letter-spacing: var(--figure-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .tile.figure .caption {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    /* Primary Mode Segmented Control */
+    .mode-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .segmented-track {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-full);
+    }
+    .mode-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0 var(--space-lg);
+      border: 0;
+      border-radius: var(--rounded-full);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+    }
+    .mode-btn:hover {
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+    }
+    .mode-btn[aria-selected="true"] {
+      background: var(--surface-card);
+      color: var(--primary);
+      box-shadow: var(--tile-shadow-rest);
+    }
+    .count-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.5rem;
+      height: 1.35rem;
+      padding: 0 var(--space-xs);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-num);
+      font-size: 0.75rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .mode-btn[aria-selected="true"] .count-pill {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Spatial Schematic & Zone Filter Hub */
+    .hub-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.3fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .schematic-card {
+      background: var(--surface-card);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--tile-shadow-rest);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .section-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .section-title-row h2 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      letter-spacing: var(--headline-tracking);
+      color: var(--on-surface);
+    }
+    .section-subtitle {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .schematic-wrap {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-md);
+      padding: var(--space-sm);
+      min-height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .schematic-svg {
+      width: 100%;
+      height: auto;
+      max-height: 310px;
+      display: block;
+    }
+    .zone-node {
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+    .zone-node:hover {
+      opacity: 0.9;
+    }
+
+    /* Zone Filter Panel */
+    .zone-selector-card {
+      background: var(--surface-card);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--tile-shadow-rest);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .zone-pills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .zone-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      min-height: 54px;
+      padding: var(--space-sm) var(--space-md);
+      border: 0;
+      border-radius: var(--rounded-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .zone-btn:hover {
+      background: var(--surface-container);
+    }
+    .zone-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .zone-btn .z-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+    .zone-btn .z-sub {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .zone-btn.active .z-sub {
+      color: var(--primary-container);
+    }
+    .zone-btn-all {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 46px;
+    }
+
+    .active-zone-brief {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .active-zone-brief strong {
+      font-size: 0.95rem;
+    }
+    .active-zone-brief p {
+      margin: 0;
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+
+    /* Filter Toolbar */
+    .filter-toolbar {
+      background: var(--surface-card);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--tile-shadow-rest);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .control-input, .control-select {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-full);
+      background: var(--surface-card);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .control-select {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+    }
+    .control-input:focus, .control-select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-container);
+    }
+    .btn-ghost {
+      min-height: 44px;
+      padding: 0 var(--space-lg);
+      border: 0;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+    .btn-ghost:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-primary {
+      min-height: 44px;
+      padding: 0 var(--space-lg);
+      border: 0;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    /* Results status bar */
+    .results-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-inline: var(--space-xs);
+    }
+    .results-count {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .results-count strong {
+      color: var(--primary);
+      font-family: var(--font-num);
+    }
+
+    /* Store Cards Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-wrapper {
+      container-type: inline-size;
+      display: flex;
+    }
+    .store-card {
+      background: var(--surface-card);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      box-shadow: var(--tile-shadow-rest);
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .store-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--tile-shadow-hover);
+    }
+    .card-media {
+      position: relative;
+      background: var(--surface-container-low);
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+    }
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .media-badge-zone {
+      position: absolute;
+      top: var(--space-sm);
+      left: var(--space-sm);
+      background: var(--surface-card);
+      color: var(--on-primary-container);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      box-shadow: var(--tile-shadow-rest);
+    }
+    .bookmark-btn {
+      position: absolute;
+      top: var(--space-sm);
+      right: var(--space-sm);
+      min-width: 44px;
+      min-height: 44px;
+      border: 0;
+      border-radius: var(--rounded-full);
+      background: var(--surface-card);
+      color: var(--on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--tile-shadow-rest);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .bookmark-btn:hover {
+      background: var(--primary-container);
+      color: var(--primary);
+    }
+    .bookmark-btn.saved {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .card-body {
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      flex: 1 1 auto;
+    }
+    .card-tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .tag-chip.accent {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+    .tag-chip.warm {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+
+    .card-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--on-surface);
+    }
+    .card-meta-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      font-size: 0.84rem;
+      color: var(--on-surface-variant);
+    }
+    .card-meta-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-xs);
+    }
+    .card-meta-item svg {
+      flex: 0 0 auto;
+      margin-top: 3px;
+      color: var(--primary);
+    }
+    .card-summary {
+      margin: var(--space-xs) 0 0;
+      font-size: 0.89rem;
+      color: var(--on-surface);
+      line-height: 1.55;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-footer {
+      margin-top: auto;
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .price-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .link-more {
+      border: 0;
+      background: transparent;
+      color: var(--primary);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .link-more:hover {
+      text-decoration: underline;
+    }
+    .link-more::after {
+      content: var(--chevron);
+      font-size: 1.1em;
+    }
+
+    @container (max-width: 320px) {
+      .card-body { padding: var(--space-md); }
+    }
+
+    /* YouBike Day Trip View */
+    .ubike-hero-tile {
+      background: var(--surface-card);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--tile-shadow-rest);
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .ubike-route-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .route-pill-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border: 0;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .route-pill-btn:hover {
+      background: var(--surface-container);
+    }
+    .route-pill-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .timeline-list {
+      display: grid;
+      gap: var(--space-md);
+      position: relative;
+    }
+    .timeline-step {
+      background: var(--surface-card);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--tile-shadow-rest);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .step-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-num);
+      font-weight: 700;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-badge.sight {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+    .step-content h3 {
+      margin: 0 0 4px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .step-time {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 4px;
+      display: block;
+    }
+    .step-content p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+    .step-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Pocket Itinerary View */
+    .itinerary-panel {
+      background: var(--surface-card);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--tile-shadow-rest);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .itinerary-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .itinerary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .saved-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .saved-row {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      display: grid;
+      grid-template-columns: auto 88px minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .saved-row.visited {
+      opacity: 0.72;
+    }
+    .saved-row.visited .saved-name {
+      text-decoration: line-through;
+    }
+    .saved-thumb {
+      width: 88px;
+      height: 58px;
+      border-radius: 8px;
+      object-fit: cover;
+      display: block;
+    }
+    .check-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border: 0;
+      border-radius: var(--rounded-full);
+      background: var(--surface-card);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .check-btn.checked {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: var(--space-2xl) var(--space-lg);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .empty-state h3 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+    .empty-state p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 44ch;
+    }
+
+    /* Store Detail Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: var(--modal-backdrop);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-dialog {
+      background: var(--surface-card);
+      border-radius: var(--rounded-lg);
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--modal-shadow);
+      transform: translateY(12px) scale(0.98);
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .modal-overlay.open .modal-dialog {
+      transform: translateY(0) scale(1);
+    }
+    .modal-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: var(--surface-container-low);
+    }
+    .modal-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .modal-close {
+      position: absolute;
+      top: var(--space-md);
+      right: var(--space-md);
+      min-width: 44px;
+      min-height: 44px;
+      border: 0;
+      border-radius: var(--rounded-full);
+      background: var(--surface-card);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--tile-shadow-rest);
+    }
+    .modal-close:hover {
+      background: var(--surface-container);
+    }
+    .modal-body {
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .modal-info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      border-radius: var(--rounded-md);
+    }
+    .modal-info-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .modal-info-item span.k {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .modal-info-item span.v {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .signature-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    /* Inline status toast */
+    .status-toast {
+      position: fixed;
+      bottom: var(--space-lg);
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--tertiary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-size: 0.875rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 120;
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .status-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .footer-note {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-lg);
+      font-size: 0.84rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      text-align: center;
+    }
+
+    .hidden-view { display: none !important; }
+
+    /* Responsive breakpoints */
+    @media (max-width: 960px) {
+      .hub-grid { grid-template-columns: 1fr; }
+      .filter-toolbar { grid-template-columns: 1fr 1fr; }
+      .ubike-hero-tile { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-md); }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .zone-pills-grid { grid-template-columns: 1fr; }
+      .filter-toolbar { grid-template-columns: 1fr; }
+      .timeline-step { grid-template-columns: 1fr; gap: var(--space-sm); }
+      .saved-row { grid-template-columns: auto minmax(0, 1fr); }
+      .saved-thumb { display: none; }
+      .modal-info-grid { grid-template-columns: 1fr; }
+      .modal-body { padding: var(--space-lg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+      .card-media img, .modal-media img, .saved-thumb { object-fit: cover; }
+      .card-media iframe, .modal-media iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .card-media { aspect-ratio: 4 / 3; }
+    .card-media:has(.store-map) .media-badge-zone { display: none; }
+    iframe.saved-thumb { border: 0; pointer-events: none; }
+    .map-more { position: absolute; right: 8px; bottom: 24px; min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--primary); color: var(--on-primary); font-weight: 600; cursor: pointer; }
+      .card-summary { display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 2 !important; overflow: hidden !important; }
+    .card-more { font-size: .82rem; color: var(--on-surface-variant); margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Hero Header -->
+    <header class="hero-header">
+      <span class="eyebrow-chip">
+        <i data-lucide="compass" width="15" height="15" aria-hidden="true"></i>
+        新北市泰山區在地飲食指南・以泰山高中為中心
+      </span>
+      <h1>泰山美食導覽：五大生活圈 25 家必吃全收錄</h1>
+      <p class="hero-lede">
+        依循泰山在地美食情報與旅人實測整理，串聯明志路一段核心圈、十八甲公有市場、泰林路捷運商圈、福泰舊市區與明志科大南泰山生活圈，並整合 YouBike 一日慢旅動線。
+      </p>
+    </header>
+
+    <!-- Top Summary KPIs -->
+    <section class="kpi-grid" aria-label="泰山美食總覽指標">
+      <div class="tile figure">
+        <span class="label">生活圈劃分</span>
+        <span class="value">5 大區域</span>
+        <span class="caption">以泰山高中為圓心展開</span>
+      </div>
+      <div class="tile figure">
+        <span class="label">收錄必吃店家</span>
+        <span class="value">25 間</span>
+        <span class="caption">每區精選 5 家在地推薦</span>
+      </div>
+      <div class="tile figure">
+        <span class="label">機捷直達車程</span>
+        <span class="value">20 分鐘</span>
+        <span class="caption">北車至泰山站轉騎 YouBike</span>
+      </div>
+      <div class="tile figure">
+        <span class="label">我的口袋行程</span>
+        <span class="value" id="kpi-saved-count">0 家</span>
+        <span class="caption">支援即時收藏與離線紀錄</span>
+      </div>
+    </section>
+
+    <!-- Mode Switcher -->
+    <nav class="mode-bar" aria-label="主要導覽模式切換">
+      <div class="segmented-track" role="tablist">
+        <button type="button" class="mode-btn" id="tab-explore" role="tab" aria-selected="true" onclick="switchView('explore')">
+          <i data-lucide="utensils" width="17" height="17" aria-hidden="true"></i>
+          五大生活圈美食探索
+          <span class="count-pill">25</span>
+        </button>
+        <button type="button" class="mode-btn" id="tab-ubike" role="tab" aria-selected="false" onclick="switchView('ubike')">
+          <i data-lucide="bike" width="17" height="17" aria-hidden="true"></i>
+          YouBike 一日慢旅路線
+          <span class="count-pill">3</span>
+        </button>
+        <button type="button" class="mode-btn" id="tab-itinerary" role="tab" aria-selected="false" onclick="switchView('itinerary')">
+          <i data-lucide="bookmark-check" width="17" height="17" aria-hidden="true"></i>
+          我的口袋美食清單
+          <span class="count-pill" id="tab-saved-pill">0</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- VIEW 1: 5 Zones Food Explorer -->
+    <section id="view-explore" aria-label="五大生活圈美食探索">
+      <div class="hub-grid">
+        <!-- Spatial Schematic centered at Taishan High School -->
+        <div class="schematic-card">
+          <div class="section-title-row">
+            <h2>泰山高中中心・五大生活圈方位圖</h2>
+            <span class="section-subtitle">點擊圖面節點快速切換區域</span>
+          </div>
+          <div class="schematic-wrap">
+            <svg class="schematic-svg" viewBox="0 0 460 300" role="img" aria-label="以泰山高中為中心的五大美食生活圈空間方位示意圖">
+              <defs>
+                <radialGradient id="centerGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="var(--sky-mid)" stop-opacity="0.7" />
+                  <stop offset="100%" stop-color="var(--sky-light)" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <!-- Concentric guide rings -->
+              <circle cx="230" cy="148" r="126" fill="none" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="5 5" />
+              <circle cx="230" cy="148" r="78" fill="url(#centerGlow)" stroke="var(--outline)" stroke-width="1" />
+
+              <!-- Axis links from center -->
+              <line x1="230" y1="148" x2="105" y2="68" stroke="var(--outline)" stroke-width="2" />
+              <line x1="230" y1="148" x2="358" y2="72" stroke="var(--outline)" stroke-width="2" />
+              <line x1="230" y1="148" x2="108" y2="232" stroke="var(--outline)" stroke-width="2" />
+              <line x1="230" y1="148" x2="352" y2="232" stroke="var(--outline)" stroke-width="2" />
+
+              <!-- Zone 1 Center: 泰山高中核心圈 -->
+              <g class="zone-node" id="svg-node-zone1" onclick="selectZone('zone1')" onkeydown="handleZoneKey(event, 'zone1')" tabindex="0" role="button" aria-label="切換至第一區：泰山高中核心圈">
+                <circle cx="230" cy="148" r="42" fill="var(--primary)" />
+                <text x="230" y="142" text-anchor="middle" fill="var(--on-primary)" font-size="11.5" font-weight="700">01 核心圈</text>
+                <text x="230" y="159" text-anchor="middle" fill="var(--primary-container)" font-size="10">泰山高中・明志一段</text>
+              </g>
+
+              <!-- Zone 2 East-North: 十八甲與公有市場 -->
+              <g class="zone-node" id="svg-node-zone2" onclick="selectZone('zone2')" onkeydown="handleZoneKey(event, 'zone2')" tabindex="0" role="button" aria-label="切換至第二區：十八甲重劃區與泰山公有市場">
+                <rect x="292" y="34" width="144" height="58" rx="14" fill="var(--surface-card)" stroke="var(--primary)" stroke-width="2" />
+                <text x="364" y="58" text-anchor="middle" fill="var(--on-surface)" font-size="11.5" font-weight="700">02 十八甲與公有市場</text>
+                <text x="364" y="76" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10">全興路・仁德路</text>
+              </g>
+
+              <!-- Zone 3 North-West / Transit: 泰林路與捷運泰山站 -->
+              <g class="zone-node" id="svg-node-zone3" onclick="selectZone('zone3')" onkeydown="handleZoneKey(event, 'zone3')" tabindex="0" role="button" aria-label="切換至第三區：泰林路與捷運泰山站商圈">
+                <rect x="24" y="34" width="146" height="58" rx="14" fill="var(--surface-card)" stroke="var(--primary)" stroke-width="2" />
+                <text x="97" y="58" text-anchor="middle" fill="var(--on-surface)" font-size="11.5" font-weight="700">03 泰林路與捷運站</text>
+                <text x="97" y="76" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10">泰林路二段・YouBike</text>
+              </g>
+
+              <!-- Zone 4 Old Town: 福泰市場與舊市區聚落 -->
+              <g class="zone-node" id="svg-node-zone4" onclick="selectZone('zone4')" onkeydown="handleZoneKey(event, 'zone4')" tabindex="0" role="button" aria-label="切換至第四區：福泰市場與舊市區聚落">
+                <rect x="24" y="206" width="146" height="58" rx="14" fill="var(--surface-card)" stroke="var(--primary)" stroke-width="2" />
+                <text x="97" y="230" text-anchor="middle" fill="var(--on-surface)" font-size="11.5" font-weight="700">04 福泰市場舊聚落</text>
+                <text x="97" y="248" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10">福泰街・美寧街</text>
+              </g>
+
+              <!-- Zone 5 South Taishan: 南泰山與明志科大 -->
+              <g class="zone-node" id="svg-node-zone5" onclick="selectZone('zone5')" onkeydown="handleZoneKey(event, 'zone5')" tabindex="0" role="button" aria-label="切換至第五區：南泰山與明志科大商圈">
+                <rect x="290" y="206" width="146" height="58" rx="14" fill="var(--surface-card)" stroke="var(--primary)" stroke-width="2" />
+                <text x="363" y="230" text-anchor="middle" fill="var(--on-surface)" font-size="11.5" font-weight="700">05 南泰山與明志科大</text>
+                <text x="363" y="248" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10">明志二三段・新北大道</text>
+              </g>
+            </svg>
+          </div>
+          <p class="section-subtitle">示意圖標註泰山五大美食聚落相對方位與核心幹道，非等比例街道圖。</p>
+        </div>
+
+        <!-- 5 Zone Selector Buttons -->
+        <div class="zone-selector-card">
+          <div class="section-title-row">
+            <h2>選擇美食生活圈</h2>
+            <span class="section-subtitle">每區精選 5 間口碑必吃</span>
+          </div>
+
+          <div class="zone-pills-grid" id="zone-pills-container">
+            <button type="button" class="zone-btn zone-btn-all active" data-zone="all" onclick="selectZone('all')">
+              <span class="z-top">全部五大生活圈（25 間全覽）</span>
+              <span class="z-sub">一次瀏覽泰山區完整食記名單</span>
+            </button>
+            <button type="button" class="zone-btn" data-zone="zone1" onclick="selectZone('zone1')">
+              <span class="z-top"><span>01 泰山高中核心圈</span><span>5間</span></span>
+              <span class="z-sub">明志路一段商圈</span>
+            </button>
+            <button type="button" class="zone-btn" data-zone="zone2" onclick="selectZone('zone2')">
+              <span class="z-top"><span>02 十八甲與公有市場</span><span>5間</span></span>
+              <span class="z-sub">全興路、仁德路、福興街</span>
+            </button>
+            <button type="button" class="zone-btn" data-zone="zone3" onclick="selectZone('zone3')">
+              <span class="z-top"><span>03 泰林路與捷運站圈</span><span>5間</span></span>
+              <span class="z-sub">泰林路二段、公園路口</span>
+            </button>
+            <button type="button" class="zone-btn" data-zone="zone4" onclick="selectZone('zone4')">
+              <span class="z-top"><span>04 福泰市場舊聚落</span><span>5間</span></span>
+              <span class="z-sub">福泰街、美寧街、同義民生</span>
+            </button>
+            <button type="button" class="zone-btn" data-zone="zone5" onclick="selectZone('zone5')" style="grid-column: 1 / -1;">
+              <span class="z-top"><span>05 南泰山與明志科大商圈</span><span>5間</span></span>
+              <span class="z-sub">明志路二／三段、頂泰山巖、新北大道七段</span>
+            </button>
+          </div>
+
+          <div class="active-zone-brief" id="active-zone-brief">
+            <strong>目前顯示：全部五大生活圈（25 間在地必吃）</strong>
+            <p>涵蓋銅板烤玉米、市場豆花炸雞、20 年胡椒餅、福泰市場肉羹與頂泰山巖週開三天米糕，可使用下方搜尋與分類縮小範圍。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & Secondary Filter Bar -->
+      <div class="filter-toolbar" role="region" aria-label="篩選與搜尋工具列" style="margin-top: var(--space-lg);">
+        <div class="field-group">
+          <label class="field-label" for="search-input">關鍵字搜尋（店名、招牌菜、路名）</label>
+          <input type="search" id="search-input" class="control-input" placeholder="例如：胡椒餅、全興、蛋餅、明志路" oninput="handleFilterChange()">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="category-select">餐點類型</label>
+          <select id="category-select" class="control-select" onchange="handleFilterChange()">
+            <option value="all">全部餐點類型</option>
+            <option value="古早味小吃">古早味小吃</option>
+            <option value="早午餐 / 麵飯">早午餐 / 麵飯</option>
+            <option value="甜品 / 午茶">甜品 / 午茶</option>
+            <option value="炸物 / 宵夜">炸物 / 宵夜</option>
+            <option value="合菜 / 主餐餐廳">合菜 / 主餐餐廳</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="price-select">價位區間</label>
+          <select id="price-select" class="control-select" onchange="handleFilterChange()">
+            <option value="all">全部價位</option>
+            <option value="budget">銅板小吃（約 $30–$80）</option>
+            <option value="moderate">平價正餐（約 $90–$250）</option>
+            <option value="premium">聚餐合菜／自助百匯</option>
+          </select>
+        </div>
+        <button type="button" class="btn-ghost" onclick="resetFilters()">
+          <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+          重設條件
+        </button>
+      </div>
+
+      <div class="results-meta" style="margin-top: var(--space-md);">
+        <div class="results-count" id="results-count">顯示 <strong>25</strong> 間泰山美食</div>
+        <span class="section-subtitle">點擊任一卡片可檢視完整地址、營業時間、必點餐點與加入行程</span>
+      </div>
+
+      <!-- Cards Grid -->
+      <div class="card-grid" id="stores-grid" style="margin-top: var(--space-md);"></div>
+    </section>
+
+    <!-- VIEW 2: YouBike Day Trip Planner -->
+    <section id="view-ubike" class="hidden-view" aria-label="YouBike 一日慢旅路線">
+      <div class="ubike-hero-tile">
+        <div style="display: flex; flex-direction: column; gap: var(--space-sm);">
+          <span class="eyebrow-chip" style="align-self: flex-start;">
+            <i data-lucide="train-front" width="14" height="14" aria-hidden="true"></i>
+            機場捷運泰山站 1 號出口出發
+          </span>
+          <h2 style="margin: 0; font-size: var(--headline-size);">YouBike 泰山一日美味慢旅動線</h2>
+          <p class="section-subtitle" style="font-size: 0.95rem; line-height: 1.65;">
+            從台北車站搭乘桃園機場捷運約 20 分鐘即可抵達「泰山站」，1 號出口外即設有 YouBike 租借站，騎乘約 5 分鐘便能無痛串聯泰山公有市場、泰林路、明志路一段與河濱賞花步道。
+          </p>
+          <div class="ubike-route-pills" id="ubike-route-pills">
+            <button type="button" class="route-pill-btn active" data-route="top3" onclick="selectUbikeRoute('top3')">
+              路線 A｜網路票選前三名巡禮
+            </button>
+            <button type="button" class="route-pill-btn" data-route="bloom" onclick="selectUbikeRoute('bloom')">
+              路線 B｜早市花海與老味全制霸
+            </button>
+            <button type="button" class="route-pill-btn" data-route="south" onclick="selectUbikeRoute('south')">
+              路線 C｜南泰山古蹟與學區飽足
+            </button>
+          </div>
+        </div>
+        <div class="tile" style="display: flex; flex-direction: column; gap: var(--space-sm);">
+          <strong id="ubike-route-title" style="font-size: 1.05rem;">路線 A｜網路票選前三名巡禮</strong>
+          <p id="ubike-route-desc" style="margin: 0; font-size: 0.88rem; color: var(--on-surface-variant);"></p>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xs);">
+            <button type="button" class="btn-primary" onclick="importCurrentRouteToPocket()">
+              <i data-lucide="plus-circle" width="16" height="16" aria-hidden="true"></i>
+              一鍵將本路線店家加入口袋清單
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-list" id="ubike-timeline" style="margin-top: var(--space-lg);"></div>
+    </section>
+
+    <!-- VIEW 3: Pocket Itinerary -->
+    <section id="view-itinerary" class="hidden-view" aria-label="我的泰山口袋美食清單">
+      <div class="itinerary-panel">
+        <div class="itinerary-header">
+          <div>
+            <h2 style="margin: 0; font-size: var(--headline-size);">我的泰山美食口袋行程</h2>
+            <p class="section-subtitle" id="itinerary-summary-text">尚未收藏店家，從美食探索或 YouBike 路線加入想吃的店吧！</p>
+          </div>
+          <div class="itinerary-actions">
+            <button type="button" class="btn-ghost" onclick="exportItineraryTxt()" id="btn-export-itinerary">
+              <i data-lucide="download" width="16" height="16" aria-hidden="true"></i>
+              匯出文字行程表
+            </button>
+            <button type="button" class="btn-ghost" onclick="handleClearItinerary(this)" id="btn-clear-itinerary" data-armed="false">
+              <i data-lucide="trash-2" width="16" height="16" aria-hidden="true"></i>
+              清空清單
+            </button>
+          </div>
+        </div>
+        <div id="itinerary-content"></div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <span>資料來源整理自：Trip Moments（2026 泰山區餐廳美食推薦）、布咕布咕美食小天地、周花花甲飽沒、食尚玩家、熱血台中、吃關關、GOMAJI 夠麻吉、SayDigi 爆肝護士與愛吃鬼芸芸食記。</span>
+      <span>價格與營業時間依各來源紀錄整理，實際供應與公休異動請以各店家現場公告為準。</span>
+    </footer>
+  </main>
+
+  <!-- Store Detail Modal -->
+  <div class="modal-overlay" id="store-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" onclick="handleModalBackdrop(event)">
+    <div class="modal-dialog">
+      <div class="modal-media">
+        <div id="modal-view" style="width:100%;height:100%"></div>
+        <button type="button" class="modal-close" onclick="closeModal()" aria-label="關閉店家介紹視窗">
+          <i data-lucide="x" width="20" height="20" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="card-tags-row" id="modal-tags"></div>
+        <h2 id="modal-title" style="margin: 0; font-size: 1.45rem; line-height: 1.25;"></h2>
+
+        <div class="modal-info-grid" id="modal-info-grid"></div>
+
+        <div>
+          <strong style="font-size: 0.9rem; color: var(--on-surface-variant);">招牌必點推薦</strong>
+          <div class="signature-list" id="modal-signatures" style="margin-top: var(--space-xs);"></div>
+        </div>
+
+        <div>
+          <strong style="font-size: 0.9rem; color: var(--on-surface-variant);">店家亮點與用餐攻略</strong>
+          <p id="modal-highlights" style="margin: var(--space-xs) 0 0; line-height: 1.65;"></p>
+        </div>
+
+        <div style="font-size: 0.82rem; color: var(--on-surface-variant);" id="modal-source"></div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); justify-content: flex-end; padding-top: var(--space-sm); border-top: 1px solid var(--outline-variant);">
+          <button type="button" class="btn-ghost" onclick="closeModal()">返回導覽</button>
+          <button type="button" class="btn-primary" id="modal-bookmark-btn" onclick="toggleCurrentModalBookmark()">
+            加入口袋美食清單
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="status-toast" id="status-toast" role="status" aria-live="polite"></div>
+
+  <api-shim></api-shim>
+  <script id="photo-data">const STORE_PHOTOS = {};</script>
+  <script id="main-app">
+    const ZONES = {
+      all: {
+        id: 'all',
+        title: `全部五大生活圈（25 間在地必吃）`,
+        desc: `涵蓋銅板烤玉米、市場豆花炸雞、20 年胡椒餅、福泰市場肉羹與頂泰山巖週開三天米糕，可使用下方搜尋與分類縮小範圍。`
+      },
+      zone1: {
+        id: 'zone1',
+        title: `01 泰山高中核心圈（明志路一段商圈）`,
+        desc: `沿明志路一段展開的泰山心臟地帶，集結票選第一名石頭玉米、排隊全興蚵仔大腸麵線、老字號福州伯麵店、萬丹紅豆餅與深夜余家鹹酥雞。`
+      },
+      zone2: {
+        id: 'zone2',
+        title: `02 十八甲重劃區與泰山公有市場（全興路、仁德路）`,
+        desc: `以全興路 212 號泰山公有市場（圖書館同棟）與仁德路早午餐街區為核心，早市必搶格登炸雞、吳媽媽水餃與阿姿豆花，再配日十粉漿蛋餅與虱目魚魯肉飯。`
+      },
+      zone3: {
+        id: 'zone3',
+        title: `03 泰林路與捷運泰山站商圈（泰林路二段）`,
+        desc: `連結機場捷運泰山站與市區的門戶軸線，必買 20 年老店李記胡椒餅、沁涼限量川日手工粉條冰、大塊四川林牛肉排骨、晚間鹹水雞與林家小籠包。`
+      },
+      zone4: {
+        id: 'zone4',
+        title: `04 福泰市場與舊市區聚落（福泰街、美寧街、同義街）`,
+        desc: `保留濃厚舊聚落與市場人情味的街區，從電視採訪名店焿王老將、合菜聚餐首選真好麥、姐妹小吃店到旅人激推臭豆腐與雞白湯拉麵都在此。`
+      },
+      zone5: {
+        id: 'zone5',
+        title: `05 南泰山與明志科大商圈（明志路二／三段、新北大道）`,
+        desc: `從三級古蹟頂泰山巖對面的週開三天緣分米糕一路往南，串聯明志科大旁免費加飯加醬咖哩、良燕食堂、巷弄爆量魷魚羹與麗京棧海陸百匯。`
+      }
+    };
+
+    const STORES = [
+      // Zone 1: 泰山高中核心圈（明志路一段商圈）
+      {
+        id: `stone-corn`,
+        zone: `zone1`,
+        zoneShort: `01 泰山高中圈`,
+        name: `泰山碳烤石頭玉米`,
+        signboard: `石頭玉米`,
+        address: `新北市泰山區明志路一段 412 號（鄰近泰山高中）`,
+        phone: `現場／電話預訂人潮多（無公開號碼）`,
+        hours: `13:00–22:00（部分食記載 15:00 起售）`,
+        priceTag: `大支 $50–$60 / 小支 $40–$50`,
+        awardTag: `網路票選第 1 名`,
+        category: `古早味小吃`,
+        priceTier: `budget`,
+        dishType: `corn`,
+        signatures: [`碳烤珍珠／糯米玉米`, `雙層獨門特調烤醬`, `自選軟硬口感`],
+        highlights: `號稱「泰山三大名產」之一與網友票選第一名銅板美食。老闆娘半夜兩點批發新鮮玉米，先以石頭燜蒸數小時再刷上兩層以上特製甜鹹醬料，於木炭上均勻烘烤入味，當天賣完收攤不留隔夜，建議提前預訂免久候。`,
+        source: `Trip Moments、布咕布咕美食小天地、食尚玩家、吃關關`
+      },
+      {
+        id: `quanxing-vermicelli`,
+        zone: `zone1`,
+        zoneShort: `01 泰山高中圈`,
+        name: `全興蚵仔大腸麵線`,
+        signboard: `全興麵線`,
+        address: `新北市泰山區明志路一段 300 號（近泰山高中）`,
+        phone: `0930-034-384`,
+        hours: `10:00–19:00（週日、週一公休）`,
+        priceTag: `綜合麵線 $70（小碗）`,
+        awardTag: `抽號碼牌排隊名店`,
+        category: `古早味小吃`,
+        priceTier: `budget`,
+        dishType: `noodles`,
+        signatures: [`綜合麵線（蚵仔＋大腸＋肉羹）`, `特製提味辣椒`],
+        highlights: `明志路一段人氣極高的排隊老店，湯頭鮮香滑順不膩口。內行推薦直接點綜合麵線，飽滿蚵仔、Q 彈大腸與肉羹三種好料一次滿足，嗜辣必加辣椒！內用需向店家登記或抽號碼牌候位，外帶取餐通常較快。`,
+        source: `Trip Moments、周花花甲飽沒、熱血台中、SayDigi`
+      },
+      {
+        id: `fuzhou-noodles`,
+        zone: `zone1`,
+        zoneShort: `01 泰山高中圈`,
+        name: `福州伯麵店`,
+        signboard: `福州伯麵店`,
+        address: `新北市泰山區同榮里明志路一段 380 號`,
+        phone: `02-2297-8270`,
+        hours: `依現場營業時段為準`,
+        priceTag: `銅板傳統麵食`,
+        awardTag: `同榮里老字號`,
+        category: `早午餐 / 麵飯`,
+        priceTier: `budget`,
+        dishType: `noodles`,
+        signatures: [`古早味乾麵`, `傳統湯麵與小菜`],
+        highlights: `位於明志路一段 380 號的樸實老店，與泰山碳烤石頭玉米、全興蚵仔麵線僅隔數十公尺。提供街坊與學生族群熟悉暖胃的傳統麵點，適合串連明志路一段小吃巡禮時作為正餐主食。`,
+        source: `熱血台中`
+      },
+      {
+        id: `wandan-wheel-cake`,
+        zone: `zone1`,
+        zoneShort: `01 泰山高中圈`,
+        name: `泰山萬丹紅豆餅`,
+        signboard: `萬丹紅豆餅`,
+        address: `新北市泰山區明志路一段 314 號`,
+        phone: `依現場攤位公告`,
+        hours: `10:00–16:30（週一、週二公休）`,
+        priceTag: `銅板下午茶點心`,
+        awardTag: `明志路人氣脆皮甜點`,
+        category: `甜品 / 午茶`,
+        priceTier: `budget`,
+        dishType: `dessert`,
+        signatures: [`脆皮紅豆餅`, `真材實料飽滿內餡`],
+        highlights: `緊鄰全興麵線的明志路老字號紅豆餅攤位。以外皮酥脆、內餡真材實料聞名，每到午後常有排隊買氣，是學生放學與在地居民最常順手買上一顆的散步甜心。`,
+        source: `周花花甲飽沒（延伸閱讀推薦）、SayDigi`
+      },
+      {
+        id: `yujia-fried-chicken`,
+        zone: `zone1`,
+        zoneShort: `01 泰山高中圈`,
+        name: `余家鹹酥雞`,
+        signboard: `余家鹹酥雞`,
+        address: `新北市泰山區明志路一段 138 號`,
+        phone: `依現場店面公告`,
+        hours: `19:00–01:30（週一公休）`,
+        priceTag: `銅板宵夜炸物`,
+        awardTag: `雞油炸製・兩代傳承`,
+        category: `炸物 / 宵夜`,
+        priceTier: `budget`,
+        dishType: `chicken`,
+        signatures: [`雞油炸甜不辣`, `招牌鹹酥雞`],
+        highlights: `從早期第一銀行外擺攤一路傳承至第二代店面的泰山宵夜經典。最大秘訣在於使用雞油榨製，尤其「炸甜不辣」被食客譽為一絕；建議傍晚七點剛開門時前往，炸物香氣最純淨酥脆。`,
+        source: `SayDigi 爆肝護士`
+      },
+
+      // Zone 2: 十八甲重劃區與泰山公有市場
+      {
+        id: `azi-tofu-pudding`,
+        zone: `zone2`,
+        zoneShort: `02 十八甲市場`,
+        name: `阿姿豆花`,
+        signboard: `阿姿豆花`,
+        address: `新北市泰山區全興路 212 號 1 樓 21 攤（泰山公有市場內）`,
+        phone: `02-2900-4021`,
+        hours: `06:30–16:00（每月最後一個週一公休）`,
+        priceTag: `大碗 $30 起（歷史紀錄）`,
+        awardTag: `網路票選第 2 名・新北尚青攤`,
+        category: `甜品 / 午茶`,
+        priceTier: `budget`,
+        dishType: `ice`,
+        signatures: [`糖水冰沙綜合豆花`, `燒仙草・紅豆湯・花生湯`],
+        highlights: `藏身泰山公有市場一樓（新北市立圖書館泰山分館同棟）的超人氣名攤，以僅兩票之差榮獲泰山美食票選第二名。整碗豆花配料佔近二分之一，覆蓋二砂與黑糖特調糖水冰沙，消暑清甜不膩口。`,
+        source: `布咕布咕美食小天地、吃關關`
+      },
+      {
+        id: `gedeng-fried-chicken`,
+        zone: `zone2`,
+        zoneShort: `02 十八甲市場`,
+        name: `泰山公有市場格登炸雞`,
+        signboard: `格登炸雞`,
+        address: `新北市泰山區全興路 212 號 1 樓 18 號（泰山公有市場內）`,
+        phone: `市場攤位現場購買`,
+        hours: `08:00–14:00（週一公休）`,
+        priceTag: `銅板早市炸物`,
+        awardTag: `早市必買雞翅`,
+        category: `炸物 / 宵夜`,
+        priceTier: `budget`,
+        dishType: `chicken`,
+        signatures: [`現炸雞翅（常客一次買 10 隻）`, `嚴選香甜炸蕃薯`],
+        highlights: `泰山在地人「早上吃格登、晚上吃余家」的市場晨間炸物霸主。攤位阿姨嚴選品種極佳的蕃薯炸得香甜鬆軟，現炸雞翅外酥肉嫩更是常常被整袋打包，與鄰近的阿姿豆花可一網打盡。`,
+        source: `SayDigi 爆肝護士`
+      },
+      {
+        id: `wumama-dumplings`,
+        zone: `zone2`,
+        zoneShort: `02 十八甲市場`,
+        name: `泰山公有市場吳媽媽手工水餃`,
+        signboard: `吳媽媽水餃`,
+        address: `新北市泰山區全興路 212 號 2 樓 140 號（泰山公有市場二樓）`,
+        phone: `市場攤位現場購買`,
+        hours: `07:00–13:00（週一公休）`,
+        priceTag: `三盒 $150（生鮮外帶）`,
+        awardTag: `市場二樓電扶梯右轉名攤`,
+        category: `古早味小吃`,
+        priceTier: `budget`,
+        dishType: `dumpling`,
+        signatures: [`手工生鮮水餃（推薦做金黃煎餃）`],
+        highlights: `搭手扶梯上泰山公有市場二樓右轉就能找到的老牌手工水餃攤。許多熟客買完水餃便下樓加購格登炸雞；手工餃皮紮實有彈性，食客特別推薦帶回家煎成「脆底煎餃」，風味最為出色。`,
+        source: `SayDigi 爆肝護士`
+      },
+      {
+        id: `rishi-brunch`,
+        zone: `zone2`,
+        zoneShort: `02 十八甲市場`,
+        name: `日十。泰山仁德店`,
+        signboard: `日十早午餐`,
+        address: `新北市泰山區仁德路 55 號（十八甲重劃區）`,
+        phone: `02-2900-2077`,
+        hours: `平日 06:00–13:00・假日 06:30–13:30（週四公休）`,
+        priceTag: `平價健康台式早午餐`,
+        awardTag: `激推粉漿蛋餅・可集點`,
+        category: `早午餐 / 麵飯`,
+        priceTier: `moderate`,
+        dishType: `brunch`,
+        signatures: [`粉漿蛋餅（麻糬般 Q 軟微酥）`, `外酥內 Q 炸湯圓`, `苦甜抹茶奶酥厚片`],
+        highlights: `台南起家、主打原型食物與低調味的明亮系台式早午餐。招牌粉漿蛋餅呈現 Q 軟微酥宛如麻糬的驚喜口感；牛肉漢堡多汁紮實、雞肉捲餅清爽，加上炸湯圓與苦甜抹茶奶酥厚片收尾，用餐集點還能兌換小點心。`,
+        source: `Trip Moments`
+      },
+      {
+        id: `yaojia-milkfish`,
+        zone: `zone2`,
+        zoneShort: `02 十八甲市場`,
+        name: `姚家無刺虱目魚魯肉飯 泰山福興店`,
+        signboard: `姚家虱目魚`,
+        address: `新北市泰山區全興里福興三街 156 號 1 樓`,
+        phone: `02-2909-0888`,
+        hours: `依現場營業時段為準`,
+        priceTag: `平價台式正餐`,
+        awardTag: `十八甲暖心正餐`,
+        category: `早午餐 / 麵飯`,
+        priceTier: `moderate`,
+        dishType: `noodles`,
+        signatures: [`無刺虱目魚料理`, `古早味魯肉飯`],
+        highlights: `座落於十八甲全興里福興三街的台式美食據點，貼心提供去刺處理的虱目魚料理搭配鹹香魯肉飯，免去挑刺困擾，是附近家庭、親子與上班族日常飽餐的安心首選。`,
+        source: `熱血台中`
+      },
+
+      // Zone 3: 泰林路與捷運泰山站商圈
+      {
+        id: `liji-pepper-bun`,
+        zone: `zone3`,
+        zoneShort: `03 泰林捷運圈`,
+        name: `泰山李記胡椒餅`,
+        signboard: `李記胡椒餅`,
+        address: `新北市泰山區泰林路二段 216 號（泰林路與明志路口）`,
+        phone: `依現場店面公告`,
+        hours: `11:30–20:00`,
+        priceTag: `銅板現烤點心`,
+        awardTag: `網路票選第 3 名・20年老店`,
+        category: `古早味小吃`,
+        priceTier: `budget`,
+        dishType: `bun`,
+        signatures: [`炭烤脆皮胡椒餅`],
+        highlights: `在地經營超過 20 年、橫跨新莊林口往來旅人記憶的老字號名店，榮獲泰山票選第三名。貼心從中午 11:30 賣到晚間 20:00，整天都能吃到熱騰騰出爐的酥香外皮與多汁蔥香胡椒肉餡。`,
+        source: `Trip Moments、布咕布咕美食小天地、熱血台中、吃關關`
+      },
+      {
+        id: `chuanri-tapioca-ice`,
+        zone: `zone3`,
+        zoneShort: `03 泰林捷運圈`,
+        name: `川日手工粉條甜品店（原公園一路粉條冰）`,
+        signboard: `川日粉條冰`,
+        address: `新北市泰山區泰林路二段 37-3 號（另載新北大道七段分點）`,
+        phone: `02-2904-7397`,
+        hours: `10:30–19:00（週日公休）／部分載 11:00–21:00`,
+        priceTag: `銅板手工冰品`,
+        awardTag: `每日限量・常提前售完`,
+        category: `甜品 / 午茶`,
+        priceTier: `budget`,
+        dishType: `ice`,
+        signatures: [`三粉冰（粉條＋粉粿＋粉圓）`, `豆漿豆花與傳統豆花`],
+        highlights: `源自新莊公園一路的人氣餐車，升級為配備冷氣與電視的舒適店面！靈魂「三粉」中的手工粉條滑順咕溜軟 Q，天然無色素的粉粿Ｑ彈清爽，另有豆漿豆花可選。每日手工限量，傍晚常提早賣完。`,
+        source: `熱血台中、GOMAJI、SayDigi 爆肝護士`
+      },
+      {
+        id: `sichuan-lin-beef`,
+        zone: `zone3`,
+        zoneShort: `03 泰林捷運圈`,
+        name: `四川林牛肉排骨`,
+        signboard: `四川林牛肉麵`,
+        address: `新北市泰山區泰林路二段 295 號`,
+        phone: `依現場店面公告`,
+        hours: `依現場營業時段為準`,
+        priceTag: `平價大塊牛肉麵食`,
+        awardTag: `眷村牛肉麵文化代表`,
+        category: `早午餐 / 麵飯`,
+        priceTier: `moderate`,
+        dishType: `noodles`,
+        signatures: [`大塊牛肉麵`, `排骨麵食`],
+        highlights: `泰山因早期眷村與憲兵隊歷史孕育眾多牛肉麵店，位在泰林路二段的四川林以肉塊大氣、份量紮實與穩定湯頭受到在地食客肯定，是無肉不歡麵食控的口袋首選。`,
+        source: `SayDigi 爆肝護士`
+      },
+      {
+        id: `irresistible-chicken`,
+        zone: `zone3`,
+        zoneShort: `03 泰林捷運圈`,
+        name: `欲罷不能鹹水雞`,
+        signboard: `欲罷不能鹹水雞`,
+        address: `新北市泰山區明志路與公園路交叉口`,
+        phone: `攤位現場點餐`,
+        hours: `17:00–23:00（賣完就收；週日休、週一不定休）`,
+        priceTag: `三種蔬菜 $50`,
+        awardTag: `18:00 後限定米血糕`,
+        category: `炸物 / 宵夜`,
+        priceTier: `budget`,
+        dishType: `chicken`,
+        signatures: [`半隻雞配三種蔬菜`, `18:00 後出爐米血糕`],
+        highlights: `傍晚五點在公園路口開張的人氣鹹水雞攤，三樣蔬菜只要 $50 搭配半隻雞清爽又超值。熟客密技是務必在 18:00 後購買才吃得到招牌入味米血糕，但太晚前往又容易搶空！`,
+        source: `SayDigi 爆肝護士`
+      },
+      {
+        id: `lin-xiaolongbao`,
+        zone: `zone3`,
+        zoneShort: `03 泰林捷運圈`,
+        name: `林家小籠包`,
+        signboard: `林家小籠包`,
+        address: `新北市泰山區（泰山在地老字號・來源未載門牌）`,
+        phone: `依現場營業公告`,
+        hours: `建議早午時段前往`,
+        priceTag: `銅板傳統早點`,
+        awardTag: `從小吃到大的經典`,
+        category: `古早味小吃`,
+        priceTier: `budget`,
+        dishType: `dumpling`,
+        signatures: [`現蒸皮薄餡多小籠包`],
+        highlights: `在 Trip Moments 泰山美食討論中被譽為「泰山人從小吃到大的經典滋味」。現蒸出爐的小籠包主打皮薄餡多、溫潤療癒，是騎乘 YouBike 展開泰山晨間食旅的人氣開場站之一。`,
+        source: `Trip Moments`
+      },
+
+      // Zone 4: 福泰市場與舊市區聚落
+      {
+        id: `gengwang-laojiang`,
+        zone: `zone4`,
+        zoneShort: `04 福泰舊聚落`,
+        name: `焿王老將`,
+        signboard: `焿王老將`,
+        address: `新北市泰山區福泰里福泰街 23 號（福泰市場內）`,
+        phone: `市場店面現場用餐`,
+        hours: `08:00–14:30`,
+        priceTag: `銅板平價肉羹麵`,
+        awardTag: `《台灣尚青》採訪名店`,
+        category: `古早味小吃`,
+        priceTier: `budget`,
+        dishType: `noodles`,
+        signatures: [`沙茶香肉羹麵`, `手作Ｑ彈肉羹`],
+        highlights: `隱身福泰市場內的傳奇麵店，曾被 YoYo man 譽為全泰山最好吃的麵並獲美食節目採訪。從早餐就滿座、中午更是一位難求；肉羹擁有介於貢丸與魚丸間的彈牙口感，伴隨淡淡沙茶香氣，料多實在超滿足。`,
+        source: `Trip Moments、熱血台中、GOMAJI、SayDigi`
+      },
+      {
+        id: `zhenhaomai-cuisine`,
+        zone: `zone4`,
+        zoneShort: `04 福泰舊聚落`,
+        name: `真好麥中華料理`,
+        signboard: `真好麥料理`,
+        address: `新北市泰山區美寧街 78 號`,
+        phone: `建議提前訂桌／包廂預約`,
+        hours: `午晚餐及合菜聚餐時段`,
+        priceTag: `合菜人均約 $1,200／另有平價熱炒`,
+        awardTag: `聚餐尾牙包廂首選`,
+        category: `合菜 / 主餐餐廳`,
+        priceTier: `premium`,
+        dishType: `banquet`,
+        signatures: [`無限加湯特色牛肉鍋`, `龍蝦壽司`, `山藥焗烤明太子`, `台式熱炒炒飯麵`],
+        highlights: `在地人舉辦聚會、家庭慶生與公司尾牙的高回訪名店，備有包廂且老闆熱情招待。特色牛肉鍋內含滿滿牛筋與牛腱肉還可無限加湯；結合日式創意的山藥焗烤明太子與龍蝦壽司廣受好評，平日單點熱炒炒麵也便宜又大份。`,
+        source: `Trip Moments`
+      },
+      {
+        id: `jiemei-eatery`,
+        zone: `zone4`,
+        zoneShort: `04 福泰舊聚落`,
+        name: `姐妹小吃店`,
+        signboard: `姐妹小吃店`,
+        address: `新北市泰山區義仁里民生路 16 號`,
+        phone: `02-2297-6234`,
+        hours: `依現場營業時段為準`,
+        priceTag: `平價家常小吃`,
+        awardTag: `舊市區鄰里愛店`,
+        category: `古早味小吃`,
+        priceTier: `budget`,
+        dishType: `noodles`,
+        signatures: [`台式家常麵食與飯類小菜`],
+        highlights: `座落於義仁里舊市區民生路的社區型小吃店，沒有浮誇裝潢卻有著樸實溫暖的鄰里人情味與平價家常滋味，是感受泰山舊聚落生活節奏的日常美食據點。`,
+        source: `熱血台中`
+      },
+      {
+        id: `taishan-stinky-tofu`,
+        zone: `zone4`,
+        zoneShort: `04 福泰舊聚落`,
+        name: `泰山脆皮臭豆腐・泡菜名攤`,
+        signboard: `脆皮臭豆腐`,
+        address: `新北市泰山區（舊市區街坊小吃・來源未載門牌）`,
+        phone: `依現場攤位為準`,
+        hours: `午後至夜間時段`,
+        priceTag: `銅板街頭點心`,
+        awardTag: `旅人攻略點名組合`,
+        category: `炸物 / 宵夜`,
+        priceTier: `budget`,
+        dishType: `chicken`,
+        signatures: [`外酥內嫩脆皮臭豆腐`, `爽脆台式泡菜`],
+        highlights: `在 Trip Moments 泰山旅遊攻略中被旅人專程標註推薦的經典街邊美味。金黃酥脆的臭豆腐外殼搭上酸甜清脆的台式泡菜，恰到好處的酥香與解膩口感，是舊市區傍晚散步的療癒小吃。`,
+        source: `Trip Moments`
+      },
+      {
+        id: `chicken-paitan-ramen`,
+        zone: `zone4`,
+        zoneShort: `04 福泰舊聚落`,
+        name: `在地濃郁雞白湯拉麵`,
+        signboard: `雞白湯拉麵`,
+        address: `新北市泰山區（在地好評拉麵・來源未載店名門牌）`,
+        phone: `依現場店家為準`,
+        hours: `午晚餐拉麵營業時段`,
+        priceTag: `中高價位職人拉麵`,
+        awardTag: `湯頭濃郁・檸檬黃瓜解膩`,
+        category: `合菜 / 主餐餐廳`,
+        priceTier: `moderate`,
+        dishType: `noodles`,
+        signatures: [`濃郁雞白湯拉麵`, `清爽檸檬黃瓜`, `日式酥脆唐揚雞`],
+        highlights: `為泰山美食地圖增添濃厚日式風味的實力派拉麵。旅人實測雖坦言價格不算便宜，但極致濃醇的雞白湯底讓人一試成主顧，搭配店家特製「檸檬黃瓜」與多汁唐揚雞更顯層次豐富。`,
+        source: `Trip Moments`
+      },
+
+      // Zone 5: 南泰山與明志科大商圈
+      {
+        id: `dingtaishan-rice-cake`,
+        zone: `zone5`,
+        zoneShort: `05 南泰山科大圈`,
+        name: `筒仔米糕滷肉飯貢丸湯（頂泰山巖老店）`,
+        signboard: `筒仔米糕`,
+        address: `新北市泰山區明志路二段 385 號（頂泰山巖牌樓對面）`,
+        phone: `02-2904-0528`,
+        hours: `週三、六、日 08:30–19:00（週一、二、四、五公休）`,
+        priceTag: `米糕 $40・肉羹麵 $50・湯 $50`,
+        awardTag: `週休四日・想吃靠緣分`,
+        category: `古早味小吃`,
+        priceTier: `budget`,
+        dishType: `rice`,
+        signatures: [`筒仔米糕 $40`, `整條肉羹麵 $50`, `嘴邊肉／三層肉 $50`, `苦瓜排骨湯 $50`],
+        highlights: `正對三級古蹟頂泰山巖牌樓、只有一塊黃色招牌的隱藏版老店。因老闆娘年長改為「週休四日」，一週僅開三天！米糕軟 Q 肉燥香濃，整條肉羹清爽不厚芡，必搭桌邊特製辣油，廟前備有收費停車場。`,
+        source: `愛吃鬼芸芸`
+      },
+      {
+        id: `mingzhi-squid-thick-soup`,
+        zone: `zone5`,
+        zoneShort: `05 南泰山科大圈`,
+        name: `明志路巷弄 正宗魷魚羹、羊肉羹`,
+        signboard: `正宗魷魚羹`,
+        address: `新北市泰山區明志路三段 145 巷 5 弄 22 號`,
+        phone: `依現場店面公告`,
+        hours: `16:30–22:00（週六、週日公休）`,
+        priceTag: `銅板平價羹湯`,
+        awardTag: `巷仔內爆量脆魷魚`,
+        category: `古早味小吃`,
+        priceTier: `budget`,
+        dishType: `noodles`,
+        signatures: [`份量超多魷魚羹`, `羊肉羹`, `加點單盤魷魚`],
+        highlights: `真正懂吃才知道的明志路三段巷弄老店，僅平日傍晚至夜間營業。以超豪邁的魷魚份量著稱，脆彈厚實讓人大呼過癮；在地老饕常點一碗魷魚羹再單點一份魷魚才夠滿足。`,
+        source: `SayDigi 爆肝護士`
+      },
+      {
+        id: `liangyan-canteen`,
+        zone: `zone5`,
+        zoneShort: `05 南泰山科大圈`,
+        name: `良燕食堂`,
+        signboard: `良燕食堂`,
+        address: `新北市泰山區明志路三段巷弄內（明志科大生活圈）`,
+        phone: `依現場店面公告`,
+        hours: `午晚餐熱門時段`,
+        priceTag: `雙醬飯 $40・高 CP 值麵飯`,
+        awardTag: `明志路三段超人氣麵食`,
+        category: `早午餐 / 麵飯`,
+        priceTier: `budget`,
+        dishType: `noodles`,
+        signatures: [`招牌三醬麵`, `四川香辣麵`, `雙醬飯 $40`, `桂花酸梅湯`],
+        highlights: `隱身明志路三段巷弄、用餐時間必定高朋滿座的人氣食堂。招牌三醬麵嚼勁麵條吸滿濃郁醬汁，四川香辣麵夠味不嗆口；一碗只要 $40 的滷肉香麻雙醬飯更是超高 CP 值，搭配酸甜桂花酸梅湯完美解膩。`,
+        source: `GOMAJI 夠麻吉`
+      },
+      {
+        id: `qidian-curry`,
+        zone: `zone5`,
+        zoneShort: `05 南泰山科大圈`,
+        name: `起點美食（明志科大旁咖哩）`,
+        signboard: `起點美食`,
+        address: `新北市泰山區明志科技大學旁（明志路三段商圈）`,
+        phone: `依現場店面公告`,
+        hours: `學區午晚餐時段`,
+        priceTag: `平價學區咖哩飯`,
+        awardTag: `內用免費加飯加咖哩醬`,
+        category: `早午餐 / 麵飯`,
+        priceTier: `moderate`,
+        dishType: `curry`,
+        signatures: [`香酥厚雞排咖哩飯`, `雞腿肉咖哩飯`, `免費自取紅茶`],
+        highlights: `緊鄰明志科技大學的高 CP 值咖哩飯店，老闆態度親切和善且堅持現點現炸。招牌「香酥厚雞排咖哩飯」份量厚實酥香，內用加飯與加咖哩醬通通免費，還附餐具與冰涼紅茶自取，深受學生與食客大推。`,
+        source: `Trip Moments`
+      },
+      {
+        id: `regency-buffet`,
+        zone: `zone5`,
+        zoneShort: `05 南泰山科大圈`,
+        name: `麗京棧酒店－彩京苑海陸自助百匯`,
+        signboard: `彩京苑百匯`,
+        address: `新北市泰山區新北大道七段 36 號（近捷運泰山貴和站）`,
+        phone: `02-2901-0909 轉彩京苑`,
+        hours: `早 06:30–10:00・午 12:00–14:30・午茶 14:00–17:00・晚 18:00–21:00`,
+        priceTag: `飯店海陸自助百匯`,
+        awardTag: `近捷運貴和站・無限量供應`,
+        category: `合菜 / 主餐餐廳`,
+        priceTier: `premium`,
+        dishType: `banquet`,
+        signatures: [`生魚片海鮮區`, `辣椒炒螃蟹・森巴烤魚`, `黑胡椒牛臉頰・BBQ 肋排`, `櫻花蝦炒飯`],
+        highlights: `鄰近捷運泰山貴和站的優雅飯店級自助餐廳，集結各國海陸佳餚。從新鮮生魚片、辣椒炒螃蟹、森巴烤魚到黑胡椒牛臉頰、BBQ 肋排與精緻甜點皆無限量供應，適合親子慶生或聚會盛宴。`,
+        source: `GOMAJI 夠麻吉`
+      }
+    ];
+
+    const UBIKE_ROUTES = {
+      top3: {
+        title: `路線 A｜網路票選前三名巡禮`,
+        desc: `最經典的 YouBike 美食入門線！從機捷泰山站 1 號出口騎 5 分鐘進市區，一次集滿票選第二名「阿姿豆花」、第三名「李記胡椒餅」與第一名「碳烤石頭玉米」，順道攻略全興麵線與公有市場炸雞。`,
+        storeIds: [`azi-tofu-pudding`, `gedeng-fried-chicken`, `liji-pepper-bun`, `quanxing-vermicelli`, `stone-corn`],
+        stops: [
+          { type: `sight`, time: `10:30 出發`, title: `機捷泰山站 1 號出口（YouBike 租借）`, desc: `從台北車站搭機場捷運約 20 分鐘抵達，出站即可租借 YouBike，沿明志路、全興路方向輕鬆騎行約 5 分鐘。` },
+          { type: `store`, storeId: `azi-tofu-pudding`, time: `10:45 第一站`, title: `泰山公有市場：阿姿豆花（票選第 2 名）＆ 格登炸雞`, desc: `先到全興路 212 號一樓市場內品嚐超消暑的糖水冰沙豆花，若 14:00 前抵達還可順手外帶格登現炸雞翅與甜蕃薯！` },
+          { type: `store`, storeId: `liji-pepper-bun`, time: `12:00 第二站`, title: `泰林路二段：泰山李記胡椒餅（票選第 3 名）`, desc: `沿全興路接回泰林路與明志路交叉口，買一顆 11:30 起即出爐的 20 年老字號酥香胡椒餅墊胃。` },
+          { type: `store`, storeId: `quanxing-vermicelli`, time: `13:30 第三站`, title: `明志路一段：全興蚵仔大腸麵線（避開正午尖峰）`, desc: `建議避開正午最大人潮，點一碗小碗 $70 綜合麵線（蚵仔＋大腸＋肉羹），記得加特製辣椒。` },
+          { type: `store`, storeId: `stone-corn`, time: `15:00 壓軸站`, title: `明志路一段：泰山碳烤石頭玉米（票選第 1 名）`, desc: `午後石頭玉米剛出爐香氣四溢！可選擇玉米軟硬度並刷上雙層獨門烤醬，作為最滿足的銅板結尾。` }
+        ]
+      },
+      bloom: {
+        title: `路線 B｜早市花海與老味全制霸`,
+        desc: `結合十八甲健康早午餐、11 月限定「楓樹河濱公園 200 公尺蒜香藤紫紅花道」、午後限量粉條冰與福泰舊聚落晚餐，從晨間一路吃到深夜！`,
+        storeIds: [`rishi-brunch`, `chuanri-tapioca-ice`, `gengwang-laojiang`, `zhenhaomai-cuisine`, `yujia-fried-chicken`],
+        stops: [
+          { type: `store`, storeId: `rishi-brunch`, time: `08:30 早午餐`, title: `十八甲仁德路：日十早午餐（泰山仁德店）`, desc: `先品嚐麻糬般 Q 軟微酥的招牌粉漿蛋餅與炸湯圓，補充整天騎車體力（注意週四公休）。` },
+          { type: `sight`, time: `10:00 賞花順遊`, title: `楓樹河濱公園／楓林河濱步道（蒜香藤花海）`, desc: `位於明志路一段 19 巷 5 弄附近堤防與和平街之間，每年 11 月盛開長達 200 多公尺的紫紅色蒜香藤花道，極適合騎單車拍照。` },
+          { type: `store`, storeId: `gengwang-laojiang`, time: `12:15 午餐`, title: `福泰市場：焿王老將（營業至 14:30）`, desc: `騎入福泰街 23 號市場品嚐沙茶肉羹麵，感受《台灣尚青》推薦的老味道。` },
+          { type: `store`, storeId: `chuanri-tapioca-ice`, time: `14:30 午茶冰品`, title: `泰林路二段：川日手工粉條甜品店`, desc: `趁傍晚賣完前先來一碗冷氣房內的「三粉冰」，粉條滑順、粉粿無色素超Ｑ彈。` },
+          { type: `store`, storeId: `zhenhaomai-cuisine`, time: `18:00 晚餐＆宵夜`, title: `美寧街：真好麥中華料理 ＆ 明志一段：余家鹹酥雞`, desc: `多人聚餐可選美寧街真好麥牛肉鍋與熱炒；19:00 後若還想吃宵夜，別錯過雞油炸甜不辣！` }
+        ]
+      },
+      south: {
+        title: `路線 C｜南泰山古蹟與學區飽足線`,
+        desc: `沿明志路二、三段一路往南騎行至新北大道七段，串聯三級古蹟頂泰山巖、週開三天緣分米糕、明志科大免費加飯咖哩，以及南林路五月雪賞桐秘境。`,
+        storeIds: [`dingtaishan-rice-cake`, `qidian-curry`, `liangyan-canteen`, `mingzhi-squid-thick-soup`, `regency-buffet`],
+        stops: [
+          { type: `sight`, time: `09:30 古蹟巡禮`, title: `三級古蹟 頂泰山巖（明志路二段）`, desc: `參訪泰山在地百年信仰中心，廟前廣場環境清幽且設有停車空間，適合早起散心。` },
+          { type: `store`, storeId: `dingtaishan-rice-cake`, time: `10:30 緣分早午餐`, title: `頂泰山巖牌樓對面：筒仔米糕滷肉飯（僅週三六日開）`, desc: `若剛好遇上週三、六、日營業日，必點 $40 筒仔米糕配苦瓜排骨湯與整條肉羹麵，記得加桌邊辣油！` },
+          { type: `sight`, time: `13:00 山林順遊`, title: `南林路五月雪（季節賞桐路線）`, desc: `Trip Moments 旅人推薦的泰山南林路山坡，每年五月油桐花開時可順道遠眺山林白雪景致。` },
+          { type: `store`, storeId: `qidian-curry`, time: `17:00 學區晚餐`, title: `明志科大商圈：起點美食咖哩 ／ 良燕食堂 ／ 巷弄魷魚羹`, desc: `體驗學生族群最愛的免費加飯加醬香酥厚雞排咖哩、$40 雙醬飯或爆量脆魷魚羹（魷魚羹週六日休）。` },
+          { type: `store`, storeId: `regency-buffet`, time: `18:30 捷運返程`, title: `新北大道七段：麗京棧酒店 彩京苑海陸百匯（近貴和站）`, desc: `想以星級自助饗宴收尾可預訂彩京苑，餐畢直接於機捷泰山貴和站搭車賦歸。` }
+        ]
+      }
+    };
+
+    const state = {
+      activeView: `explore`,
+      activeZone: `all`,
+      searchQuery: ``,
+      categoryFilter: `all`,
+      priceFilter: `all`,
+      activeUbikeRoute: `top3`,
+      savedIds: [],
+      visitedIds: [],
+      modalStoreId: null
+    };
+
+    let imageUriCache = {};
+    let toastTimer = null;
+
+    function readCssToken(name, fallback) {
+      const val = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      return val || fallback;
+    }
+
+    function escapeXml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&apos;`);
+    }
+
+    function buildDishMotif(dishType, c) {
+      switch (dishType) {
+        case `corn`:
+          return `
+            <g transform="translate(265, 118)">
+              <ellipse cx="42" cy="46" rx="44" ry="12" fill="${c.skyMid}" opacity="0.7"/>
+              <g transform="rotate(-24 42 36)">
+                <rect x="24" y="6" width="36" height="58" rx="18" fill="${c.dishWarm}" stroke="${c.dishCrust}" stroke-width="2.5"/>
+                <line x1="34" y1="12" x2="34" y2="58" stroke="${c.dishCrust}" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <line x1="42" y1="10" x2="42" y2="60" stroke="${c.dishCrust}" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <line x1="50" y1="12" x2="50" y2="58" stroke="${c.dishCrust}" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <rect x="38" y="62" width="8" height="20" rx="4" fill="${c.outline}"/>
+              </g>
+            </g>`;
+        case `noodles`:
+          return `
+            <g transform="translate(262, 122)">
+              <ellipse cx="45" cy="54" rx="42" ry="10" fill="${c.skyMid}" opacity="0.75"/>
+              <path d="M10 26 Q14 58 45 58 Q76 58 80 26 Z" fill="${c.card}" stroke="${c.primary}" stroke-width="2.5"/>
+              <ellipse cx="45" cy="26" rx="35" ry="9" fill="${c.dishWarm}" opacity="0.88" stroke="${c.primary}" stroke-width="2"/>
+              <path d="M26 24 Q36 16 48 24 T64 23" fill="none" stroke="${c.card}" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="34" cy="25" r="4" fill="${c.dishHerb}"/>
+              <line x1="48" y1="4" x2="86" y2="20" stroke="${c.ink}" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="52" y1="12" x2="86" y2="24" stroke="${c.ink}" stroke-width="2.5" stroke-linecap="round"/>
+            </g>`;
+        case `bun`:
+          return `
+            <g transform="translate(265, 124)">
+              <ellipse cx="42" cy="52" rx="40" ry="10" fill="${c.skyMid}" opacity="0.75"/>
+              <ellipse cx="42" cy="36" rx="34" ry="24" fill="${c.dishWarm}" stroke="${c.dishCrust}" stroke-width="2.5"/>
+              <ellipse cx="42" cy="26" rx="22" ry="11" fill="${c.dishCrust}" opacity="0.35"/>
+              <circle cx="34" cy="24" r="2.2" fill="${c.card}"/>
+              <circle cx="44" cy="21" r="2.2" fill="${c.card}"/>
+              <circle cx="52" cy="27" r="2.2" fill="${c.card}"/>
+              <circle cx="39" cy="31" r="2.2" fill="${c.card}"/>
+            </g>`;
+        case `ice`:
+        case `dessert`:
+          return `
+            <g transform="translate(264, 118)">
+              <ellipse cx="44" cy="58" rx="40" ry="9" fill="${c.skyMid}" opacity="0.75"/>
+              <path d="M16 32 Q20 58 44 58 Q68 58 72 32 Z" fill="${c.primaryContainer}" stroke="${c.primary}" stroke-width="2.5"/>
+              <path d="M20 32 Q44 6 68 32 Z" fill="${c.card}" stroke="${c.primary}" stroke-width="2"/>
+              <circle cx="36" cy="27" r="5" fill="${c.dishWarm}"/>
+              <circle cx="48" cy="23" r="4.5" fill="${c.dishCrust}"/>
+              <circle cx="54" cy="30" r="4" fill="${c.dishHerb}"/>
+            </g>`;
+        case `chicken`:
+          return `
+            <g transform="translate(264, 122)">
+              <ellipse cx="44" cy="54" rx="40" ry="9" fill="${c.skyMid}" opacity="0.75"/>
+              <path d="M18 28 L24 54 L64 54 L70 28 Z" fill="${c.primaryContainer}" stroke="${c.primary}" stroke-width="2.5"/>
+              <circle cx="32" cy="22" r="11" fill="${c.dishWarm}" stroke="${c.dishCrust}" stroke-width="2"/>
+              <circle cx="46" cy="18" r="12" fill="${c.dishWarm}" stroke="${c.dishCrust}" stroke-width="2"/>
+              <circle cx="58" cy="23" r="10" fill="${c.dishWarm}" stroke="${c.dishCrust}" stroke-width="2"/>
+            </g>`;
+        case `dumpling`:
+          return `
+            <g transform="translate(262, 122)">
+              <ellipse cx="46" cy="56" rx="42" ry="9" fill="${c.skyMid}" opacity="0.75"/>
+              <rect x="14" y="28" width="64" height="26" rx="6" fill="${c.dishWarm}" opacity="0.35" stroke="${c.dishCrust}" stroke-width="2.5"/>
+              <ellipse cx="46" cy="28" rx="32" ry="8" fill="${c.card}" stroke="${c.dishCrust}" stroke-width="2"/>
+              <circle cx="34" cy="25" r="7" fill="${c.card}" stroke="${c.outline}" stroke-width="1.5"/>
+              <circle cx="47" cy="23" r="7" fill="${c.card}" stroke="${c.outline}" stroke-width="1.5"/>
+              <circle cx="58" cy="26" r="7" fill="${c.card}" stroke="${c.outline}" stroke-width="1.5"/>
+            </g>`;
+        case `brunch`:
+          return `
+            <g transform="translate(262, 122)">
+              <ellipse cx="46" cy="54" rx="42" ry="10" fill="${c.skyMid}" opacity="0.75"/>
+              <ellipse cx="46" cy="36" rx="38" ry="20" fill="${c.card}" stroke="${c.primary}" stroke-width="2.5"/>
+              <rect x="22" y="26" width="32" height="14" rx="7" fill="${c.dishWarm}" stroke="${c.dishCrust}" stroke-width="2"/>
+              <rect x="44" y="34" width="24" height="14" rx="4" fill="${c.dishHerb}" opacity="0.85"/>
+            </g>`;
+        case `curry`:
+        case `rice`:
+          return `
+            <g transform="translate(262, 122)">
+              <ellipse cx="46" cy="54" rx="42" ry="10" fill="${c.skyMid}" opacity="0.75"/>
+              <ellipse cx="46" cy="36" rx="38" ry="20" fill="${c.card}" stroke="${c.primary}" stroke-width="2.5"/>
+              <path d="M16 36 A30 14 0 0 0 76 36 Z" fill="${c.dishWarm}" stroke="${c.dishCrust}" stroke-width="1.5"/>
+              <ellipse cx="42" cy="28" rx="18" ry="10" fill="${c.background}" stroke="${c.outline}" stroke-width="1.5"/>
+            </g>`;
+        default:
+          return `
+            <g transform="translate(262, 120)">
+              <ellipse cx="46" cy="56" rx="42" ry="9" fill="${c.skyMid}" opacity="0.75"/>
+              <rect x="16" y="28" width="60" height="24" rx="10" fill="${c.card}" stroke="${c.primary}" stroke-width="2.5"/>
+              <ellipse cx="46" cy="28" rx="30" ry="8" fill="${c.dishWarm}" opacity="0.9" stroke="${c.primary}" stroke-width="2"/>
+              <circle cx="38" cy="27" r="4" fill="${c.dishHerb}"/>
+              <circle cx="52" cy="28" r="4" fill="${c.dishCrust}"/>
+            </g>`;
+      }
+    }
+
+    function getStorePhotoSearchUrl(store) {
+      const query = store.name + ` ` + store.address + ` 店面照片`;
+      return `https://www.google.com/maps/search/?api=1&query=` + encodeURIComponent(query);
+    }
+
+    function getStoreMedia(store, cls) {
+      if (STORE_PHOTOS[store.id]) {
+        return `<img class="${cls}" src="${STORE_PHOTOS[store.id]}" alt="${store.name} 店面照片">`;
+      }
+      const q = (store.name + ` ` + store.address).replace(/（[^）]*）/g, ``);
+      return `<iframe class="${cls} store-map" src="https://maps.google.com/maps?q=${encodeURIComponent(q)}&hl=zh-TW&z=17&output=embed" title="${store.name} Google 地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`;
+    }
+
+    function getStoreImageUri(store) {
+      if (STORE_PHOTOS[store.id]) return STORE_PHOTOS[store.id];
+      if (imageUriCache[store.id]) return imageUriCache[store.id];
+
+      const c = {
+        bg: readCssToken(`--background`, `#f6f9fc`),
+        card: readCssToken(`--surface-card`, `#ffffff`),
+        low: readCssToken(`--surface-container-low`, `#edf4fa`),
+        skyLight: readCssToken(`--sky-light`, `#e5f2fc`),
+        skyMid: readCssToken(`--sky-mid`, `#c5e1f7`),
+        primary: readCssToken(`--primary`, `#0070b8`),
+        primaryContainer: readCssToken(`--primary-container`, `#dff0fc`),
+        onPrimary: readCssToken(`--on-primary`, `#ffffff`),
+        onPrimaryContainer: readCssToken(`--on-primary-container`, `#004c7d`),
+        secondary: readCssToken(`--secondary`, `#0f766e`),
+        ink: readCssToken(`--on-surface`, `#132230`),
+        muted: readCssToken(`--on-surface-variant`, `#4a6176`),
+        outline: readCssToken(`--outline`, `#bed1e2`),
+        dishWarm: readCssToken(`--dish-warm`, `#e69d45`),
+        dishCrust: readCssToken(`--dish-crust`, `#c46b28`),
+        dishHerb: readCssToken(`--dish-herb`, `#2e8b6e`)
+      };
+
+      const awningColor = (store.zone === `zone2` || store.zone === `zone4`) ? c.secondary : c.primary;
+      const labelText = escapeXml(store.signboard);
+      const zoneNum = escapeXml(store.zoneShort.slice(0, 2));
+      const dishSvg = buildDishMotif(store.dishType, c);
+
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${c.skyLight}"/>
+            <stop offset="100%" stop-color="${c.bg}"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="240" fill="url(#sky)"/>
+        <!-- Soft Taishan Mountain Silhouette -->
+        <path d="M0 175 Q95 112 185 154 T400 138 L400 240 L0 240 Z" fill="${c.skyMid}" opacity="0.5"/>
+        <circle cx="332" cy="48" r="22" fill="${c.card}" opacity="0.75"/>
+        <rect x="0" y="186" width="400" height="54" fill="${c.low}"/>
+        <line x1="0" y1="186" x2="400" y2="186" stroke="${c.outline}" stroke-width="2"/>
+
+        <!-- Minimalist Storefront Facade -->
+        <rect x="44" y="64" width="194" height="122" rx="10" fill="${c.card}" stroke="${c.outline}" stroke-width="2"/>
+        <!-- Storefront Signboard -->
+        <rect x="64" y="42" width="154" height="32" rx="8" fill="${c.ink}"/>
+        <text x="141" y="63" text-anchor="middle" fill="${c.onPrimary}" font-family="Noto Sans TC, sans-serif" font-size="14" font-weight="700">${labelText}</text>
+
+        <!-- Striped Awning -->
+        <path d="M38 80 L244 80 L252 104 L30 104 Z" fill="${awningColor}"/>
+        <rect x="54" y="80" width="22" height="24" fill="${c.card}" opacity="0.22"/>
+        <rect x="104" y="80" width="22" height="24" fill="${c.card}" opacity="0.22"/>
+        <rect x="154" y="80" width="22" height="24" fill="${c.card}" opacity="0.22"/>
+        <rect x="204" y="80" width="22" height="24" fill="${c.card}" opacity="0.22"/>
+
+        <!-- Window & Door -->
+        <rect x="60" y="118" width="94" height="46" rx="6" fill="${c.primaryContainer}" stroke="${c.outline}" stroke-width="1.5"/>
+        <rect x="172" y="118" width="48" height="68" rx="4" fill="${c.low}" stroke="${c.outline}" stroke-width="1.5"/>
+        <circle cx="182" cy="154" r="3" fill="${awningColor}"/>
+        <circle cx="80" cy="134" r="7" fill="${c.dishWarm}" opacity="0.65"/>
+        <circle cx="110" cy="134" r="7" fill="${c.dishWarm}" opacity="0.65"/>
+        <rect x="66" y="148" width="82" height="6" rx="3" fill="${c.card}"/>
+
+        <!-- Zone Number Tag -->
+        <circle cx="295" cy="60" r="16" fill="${c.primaryContainer}" stroke="${c.outline}" stroke-width="1.5"/>
+        <text x="295" y="64" text-anchor="middle" fill="${c.onPrimaryContainer}" font-family="Inter, sans-serif" font-size="11" font-weight="700">${zoneNum}</text>
+
+        <!-- Signature Dish Foreground Motif -->
+        ${dishSvg}
+      </svg>`;
+
+      const uri = `data:image/svg+xml;charset=utf-8,` + encodeURIComponent(svg);
+      imageUriCache[store.id] = uri;
+      return uri;
+    }
+
+    function showToast(message) {
+      const el = document.getElementById(`status-toast`);
+      if (!el) return;
+      el.textContent = message;
+      el.classList.add(`show`);
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        el.classList.remove(`show`);
+      }, 2400);
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            savedIds: state.savedIds,
+            visitedIds: state.visitedIds,
+            activeZone: state.activeZone,
+            activeView: state.activeView,
+            activeUbikeRoute: state.activeUbikeRoute
+          });
+        } catch (err) {
+          // Graceful fallback if host rejects transient update
+        }
+      }
+    }
+
+    function updateSavedCounters() {
+      const count = state.savedIds.length;
+      const kpi = document.getElementById(`kpi-saved-count`);
+      const pill = document.getElementById(`tab-saved-pill`);
+      if (kpi) kpi.textContent = count + ` 家`;
+      if (pill) pill.textContent = String(count);
+    }
+
+    function switchView(viewName) {
+      state.activeView = viewName;
+      const views = [`explore`, `ubike`, `itinerary`];
+      views.forEach(function (v) {
+        const panel = document.getElementById(`view-` + v);
+        const tab = document.getElementById(`tab-` + v);
+        if (panel) {
+          if (v === viewName) panel.classList.remove(`hidden-view`);
+          else panel.classList.add(`hidden-view`);
+        }
+        if (tab) {
+          tab.setAttribute(`aria-selected`, v === viewName ? `true` : `false`);
+        }
+      });
+
+      if (viewName === `ubike`) renderUbikeView();
+      if (viewName === `itinerary`) renderItineraryView();
+      persistState();
+    }
+
+    function handleZoneKey(event, zoneId) {
+      if (event.key === `Enter` || event.key === ` `) {
+        event.preventDefault();
+        selectZone(zoneId);
+      }
+    }
+
+    function selectZone(zoneId) {
+      state.activeZone = zoneId;
+      const buttons = document.querySelectorAll(`.zone-btn`);
+      buttons.forEach(function (btn) {
+        if (btn.getAttribute(`data-zone`) === zoneId) btn.classList.add(`active`);
+        else btn.classList.remove(`active`);
+      });
+
+      const zoneInfo = ZONES[zoneId] || ZONES.all;
+      const briefEl = document.getElementById(`active-zone-brief`);
+      if (briefEl) {
+        briefEl.innerHTML = `<strong>目前顯示：${zoneInfo.title}</strong><p>${zoneInfo.desc}</p>`;
+      }
+
+      // Highlight SVG node subtly
+      [`zone1`, `zone2`, `zone3`, `zone4`, `zone5`].forEach(function (zid) {
+        const node = document.getElementById(`svg-node-` + zid);
+        if (!node) return;
+        const shape = node.querySelector(`rect, circle`);
+        if (shape) {
+          if (zoneId === `all` || zoneId === zid) {
+            node.style.opacity = `1`;
+          } else {
+            node.style.opacity = `0.55`;
+          }
+        }
+      });
+
+      renderStoreCards();
+      persistState();
+    }
+
+    function handleFilterChange() {
+      const searchEl = document.getElementById(`search-input`);
+      const catEl = document.getElementById(`category-select`);
+      const priceEl = document.getElementById(`price-select`);
+
+      state.searchQuery = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+      state.categoryFilter = catEl ? catEl.value : `all`;
+      state.priceFilter = priceEl ? priceEl.value : `all`;
+      renderStoreCards();
+    }
+
+    function resetFilters() {
+      const searchEl = document.getElementById(`search-input`);
+      const catEl = document.getElementById(`category-select`);
+      const priceEl = document.getElementById(`price-select`);
+      if (searchEl) searchEl.value = ``;
+      if (catEl) catEl.value = `all`;
+      if (priceEl) priceEl.value = `all`;
+      state.searchQuery = ``;
+      state.categoryFilter = `all`;
+      state.priceFilter = `all`;
+      selectZone(`all`);
+      showToast(`已重設所有篩選條件`);
+    }
+
+    function getFilteredStores() {
+      return STORES.filter(function (s) {
+        if (state.activeZone !== `all` && s.zone !== state.activeZone) return false;
+        if (state.categoryFilter !== `all` && s.category !== state.categoryFilter) return false;
+        if (state.priceFilter !== `all` && s.priceTier !== state.priceFilter) return false;
+        if (state.searchQuery) {
+          const hay = (s.name + ` ` + s.address + ` ` + s.highlights + ` ` + s.signatures.join(` `) + ` ` + s.category).toLowerCase();
+          if (hay.indexOf(state.searchQuery) === -1) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderStoreCards() {
+      const grid = document.getElementById(`stores-grid`);
+      const countEl = document.getElementById(`results-count`);
+      if (!grid) return;
+
+      const list = getFilteredStores();
+      if (countEl) {
+        countEl.innerHTML = `顯示 <strong>${list.length}</strong> 間泰山美食`;
+      }
+
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <h3>找不到符合條件的泰山店家</h3>
+            <p>目前篩選組合沒有對應店家，建議放寬價位或餐點分類，或重設回全部 25 間探索。</p>
+            <button type="button" class="btn-primary" onclick="resetFilters()">顯示全部 25 間美食</button>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(function (store) {
+        const isSaved = state.savedIds.indexOf(store.id) !== -1;
+        const imgUri = getStoreImageUri(store);
+        return `
+          <div class="card-wrapper">
+            <article class="store-card">
+              <div class="card-media">
+                ${getStoreMedia(store, '')}
+                <span class="media-badge-zone">${store.zoneShort}</span>
+                <button type="button" class="bookmark-btn ${isSaved ? `saved` : ``}" onclick="toggleBookmark('${store.id}')" aria-label="${isSaved ? `從口袋清單移除` : `加入口袋清單`} ${store.name}" aria-pressed="${isSaved ? `true` : `false`}">
+                  <i data-lucide="${isSaved ? `bookmark-check` : `bookmark`}" width="18" height="18" aria-hidden="true"></i>
+                </button>
+              </div>
+              <div class="card-body">
+                <div class="card-tags-row">
+                  <span class="tag-chip accent">${store.awardTag}</span>
+                  <span class="tag-chip">${store.category}</span>
+                </div>
+                <h3 class="card-title" style="cursor: pointer;" onclick="openStoreModal('${store.id}')">${store.name}</h3>
+                <div class="card-meta-list">
+                  <div class="card-meta-item">
+                    <i data-lucide="map-pin" width="14" height="14" aria-hidden="true"></i>
+                    <span>${store.address}</span>
+                  </div>
+                  <div class="card-meta-item">
+                    <i data-lucide="clock" width="14" height="14" aria-hidden="true"></i>
+                    <span>${store.hours}</span>
+                  </div>
+                </div>
+                <p class="card-summary">${store.highlights}</p>
+                <div class="card-footer">
+                  <span class="price-label">${store.priceTag}</span>
+                  <button type="button" class="link-more" onclick="openStoreModal('${store.id}')">完整介紹</button>
+                  <a class="link-more" href="${getStorePhotoSearchUrl(store)}" target="_blank" rel="noopener noreferrer" aria-label="查看${store.name}店面實景照片">店面照片 ↗</a>
+                </div>
+              </div>
+            </article>
+          </div>`;
+      }).join(``);
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function toggleBookmark(storeId) {
+      const idx = state.savedIds.indexOf(storeId);
+      const store = STORES.find(function (s) { return s.id === storeId; });
+      const name = store ? store.name : `店家`;
+
+      if (idx === -1) {
+        state.savedIds.push(storeId);
+        showToast(`已將「` + name + `」加入口袋清單`);
+      } else {
+        state.savedIds.splice(idx, 1);
+        state.visitedIds = state.visitedIds.filter(function (id) { return id !== storeId; });
+        showToast(`已從口袋清單移除「` + name + `」`);
+      }
+
+      updateSavedCounters();
+      renderStoreCards();
+      if (state.activeView === `itinerary`) renderItineraryView();
+      if (state.modalStoreId === storeId) updateModalBookmarkBtn();
+      persistState();
+    }
+
+    function escapeHtml(text) {
+      return String(text).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function openStoreModal(storeId) {
+      const store = STORES.find(function (s) { return s.id === storeId; });
+      if (!store) return;
+
+      state.modalStoreId = storeId;
+      const modal = document.getElementById(`store-modal`);
+      const imgEl = document.getElementById(`modal-img`);
+      const tagsEl = document.getElementById(`modal-tags`);
+      const titleEl = document.getElementById(`modal-title`);
+      const infoEl = document.getElementById(`modal-info-grid`);
+      const sigEl = document.getElementById(`modal-signatures`);
+      const highEl = document.getElementById(`modal-highlights`);
+      const srcEl = document.getElementById(`modal-source`);
+
+      document.getElementById(`modal-view`).innerHTML = getStoreMedia(store, ``);
+      if (tagsEl) {
+        tagsEl.innerHTML = `
+          <span class="tag-chip">${store.zoneShort}</span>
+          <span class="tag-chip accent">${store.awardTag}</span>
+          <span class="tag-chip warm">${store.priceTag}</span>`;
+      }
+      if (titleEl) titleEl.textContent = store.name;
+      if (infoEl) {
+        infoEl.innerHTML = `
+          <div class="modal-info-item"><span class="k">地址 / 位置</span><span class="v">${store.address}</span></div>
+          <div class="modal-info-item"><span class="k">營業時間與公休</span><span class="v">${store.hours}</span></div>
+          <div class="modal-info-item"><span class="k">聯絡電話</span><span class="v">${store.phone}</span></div>
+          <div class="modal-info-item"><span class="k">餐點類別</span><span class="v">${store.category}</span></div>`;
+      }
+      if (sigEl) {
+        sigEl.innerHTML = store.signatures.map(function (sig) {
+          return `<span class="tag-chip">${sig}</span>`;
+        }).join(``);
+      }
+      if (highEl) highEl.textContent = store.highlights;
+      if (srcEl) {
+        srcEl.innerHTML = `資料來源：` + escapeHtml(store.source) +
+          `　｜　<a href="${getStorePhotoSearchUrl(store)}" target="_blank" rel="noopener noreferrer">查看店面實景照片 ↗</a>` +
+          `<div style="margin-top:6px;font-size:.78rem;">提示：點選「店面照片」可開啟該店 Google 地圖搜尋結果，查看可取得的實景照片。</div>`;
+      }
+
+      updateModalBookmarkBtn();
+      if (modal) modal.classList.add(`open`);
+    }
+
+    function updateModalBookmarkBtn() {
+      const btn = document.getElementById(`modal-bookmark-btn`);
+      if (!btn || !state.modalStoreId) return;
+      const isSaved = state.savedIds.indexOf(state.modalStoreId) !== -1;
+      btn.textContent = isSaved ? `已收藏（點擊移除）` : `加入口袋美食清單`;
+    }
+
+    function toggleCurrentModalBookmark() {
+      if (state.modalStoreId) toggleBookmark(state.modalStoreId);
+    }
+
+    function closeModal() {
+      const modal = document.getElementById(`store-modal`);
+      if (modal) modal.classList.remove(`open`);
+      state.modalStoreId = null;
+    }
+
+    function handleModalBackdrop(event) {
+      if (event.target && event.target.id === `store-modal`) {
+        closeModal();
+      }
+    }
+
+    function selectUbikeRoute(routeKey) {
+      state.activeUbikeRoute = routeKey;
+      const btns = document.querySelectorAll(`.route-pill-btn`);
+      btns.forEach(function (b) {
+        if (b.getAttribute(`data-route`) === routeKey) b.classList.add(`active`);
+        else b.classList.remove(`active`);
+      });
+      renderUbikeView();
+      persistState();
+    }
+
+    function renderUbikeView() {
+      const route = UBIKE_ROUTES[state.activeUbikeRoute] || UBIKE_ROUTES.top3;
+      const titleEl = document.getElementById(`ubike-route-title`);
+      const descEl = document.getElementById(`ubike-route-desc`);
+      const listEl = document.getElementById(`ubike-timeline`);
+
+      if (titleEl) titleEl.textContent = route.title;
+      if (descEl) descEl.textContent = route.desc;
+      if (!listEl) return;
+
+      listEl.innerHTML = route.stops.map(function (stop, idx) {
+        const isSight = stop.type === `sight`;
+        const store = stop.storeId ? STORES.find(function (s) { return s.id === stop.storeId; }) : null;
+        const actionHtml = store
+          ? `<button type="button" class="btn-ghost" onclick="openStoreModal('${store.id}')">店家介紹</button>`
+          : `<span class="tag-chip accent">交通／景點停靠</span>`;
+
+        return `
+          <div class="timeline-step">
+            <div class="step-badge ${isSight ? `sight` : ``}">0${idx + 1}</div>
+            <div class="step-content">
+              <span class="step-time">${stop.time}</span>
+              <h3>${stop.title}</h3>
+              <p>${stop.desc}</p>
+            </div>
+            <div class="step-actions">${actionHtml}</div>
+          </div>`;
+      }).join(``);
+    }
+
+    function importCurrentRouteToPocket() {
+      const route = UBIKE_ROUTES[state.activeUbikeRoute] || UBIKE_ROUTES.top3;
+      let added = 0;
+      route.storeIds.forEach(function (id) {
+        if (state.savedIds.indexOf(id) === -1) {
+          state.savedIds.push(id);
+          added += 1;
+        }
+      });
+      updateSavedCounters();
+      renderStoreCards();
+      persistState();
+      if (added > 0) {
+        showToast(`已匯入 ` + added + ` 間路線美食到口袋清單`);
+      } else {
+        showToast(`本路線所有店家皆已在口袋清單中`);
+      }
+    }
+
+    function toggleVisited(storeId) {
+      const idx = state.visitedIds.indexOf(storeId);
+      if (idx === -1) state.visitedIds.push(storeId);
+      else state.visitedIds.splice(idx, 1);
+      renderItineraryView();
+      persistState();
+    }
+
+    function renderItineraryView() {
+      const container = document.getElementById(`itinerary-content`);
+      const summaryEl = document.getElementById(`itinerary-summary-text`);
+      if (!container) return;
+
+      const savedStores = state.savedIds
+        .map(function (id) { return STORES.find(function (s) { return s.id === id; }); })
+        .filter(Boolean);
+
+      if (summaryEl) {
+        if (savedStores.length === 0) {
+          summaryEl.textContent = `尚未收藏店家，從美食探索或 YouBike 路線加入想吃的店吧！`;
+        } else {
+          summaryEl.textContent = `目前已規劃 ${savedStores.length} 間泰山必吃美食，已完成打卡 ${state.visitedIds.length} 間。`;
+        }
+      }
+
+      if (savedStores.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h3>你的泰山美食口袋還是空的</h3>
+            <p>點擊任一店家卡片右上角的書籤圖示，或先一鍵載入網友票選前三名入門行程。</p>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); justify-content: center;">
+              <button type="button" class="btn-primary" onclick="importPresetTop3()">載入「票選前三名」推薦清單</button>
+              <button type="button" class="btn-ghost" onclick="switchView('explore')">回到五大生活圈挑選</button>
+            </div>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = `<div class="saved-list">` + savedStores.map(function (store) {
+        const isVisited = state.visitedIds.indexOf(store.id) !== -1;
+        return `
+          <div class="saved-row ${isVisited ? `visited` : ``}">
+            <button type="button" class="check-btn ${isVisited ? `checked` : ``}" onclick="toggleVisited('${store.id}')" aria-label="標記 ${store.name} 為已造訪" aria-pressed="${isVisited ? `true` : `false`}">
+              <i data-lucide="check" width="18" height="18" aria-hidden="true"></i>
+            </button>
+            ${getStoreMedia(store, 'saved-thumb')}
+            <div>
+              <span class="tag-chip" style="margin-bottom: 4px;">${store.zoneShort}</span>
+              <div class="saved-name" style="font-weight: 700; font-size: 1rem;">${store.name}</div>
+              <div style="font-size: 0.84rem; color: var(--on-surface-variant);">${store.address} ｜ ${store.hours}</div>
+            </div>
+            <div style="display: flex; gap: var(--space-xs);">
+              <button type="button" class="btn-ghost" onclick="openStoreModal('${store.id}')">詳情</button>
+              <button type="button" class="btn-ghost" onclick="toggleBookmark('${store.id}')" aria-label="移除 ${store.name}">移除</button>
+            </div>
+          </div>`;
+      }).join(``) + `</div>`;
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function importPresetTop3() {
+      [`stone-corn`, `azi-tofu-pudding`, `liji-pepper-bun`, `quanxing-vermicelli`].forEach(function (id) {
+        if (state.savedIds.indexOf(id) === -1) state.savedIds.push(id);
+      });
+      updateSavedCounters();
+      renderStoreCards();
+      renderItineraryView();
+      persistState();
+      showToast(`已載入泰山高人氣必吃清單！`);
+    }
+
+    function handleClearItinerary(btn) {
+      if (state.savedIds.length === 0) {
+        showToast(`清單目前沒有店家可清空`);
+        return;
+      }
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再次點擊確認清空`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.innerHTML = `<i data-lucide="trash-2" width="16" height="16" aria-hidden="true"></i> 清空清單`;
+            if (window.lucide && typeof window.lucide.createIcons === `function`) window.lucide.createIcons();
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="trash-2" width="16" height="16" aria-hidden="true"></i> 清空清單`;
+      state.savedIds = [];
+      state.visitedIds = [];
+      updateSavedCounters();
+      renderStoreCards();
+      renderItineraryView();
+      persistState();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) window.lucide.createIcons();
+      showToast(`已清空所有口袋美食紀錄`);
+    }
+
+    function exportItineraryTxt() {
+      const savedStores = state.savedIds
+        .map(function (id) { return STORES.find(function (s) { return s.id === id; }); })
+        .filter(Boolean);
+      if (savedStores.length === 0) {
+        showToast(`請先加入至少一間店家再匯出`);
+        return;
+      }
+
+      const lines = [
+        `泰山美食導覽｜我的口袋行程清單`,
+        `====================================`,
+        ``
+      ];
+      savedStores.forEach(function (s, idx) {
+        const done = state.visitedIds.indexOf(s.id) !== -1 ? `[已造訪]` : `[待品嚐]`;
+        lines.push(`${idx + 1}. ${done} ${s.name}（${s.zoneShort}）`);
+        lines.push(`   地址：${s.address}`);
+        lines.push(`   營業：${s.hours}`);
+        lines.push(`   推薦：${s.signatures.join(`、`)}\n`);
+      });
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `taishan-food-itinerary.txt`
+        });
+        showToast(`已匯出文字行程表`);
+      } else {
+        showToast(`已準備行程內容（共 ${savedStores.length} 間）`);
+      }
+    }
+
+    document.addEventListener(`keydown`, function (e) {
+      if (e.key === `Escape`) closeModal();
+    });
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.savedIds)) state.savedIds = saved.savedIds;
+            if (Array.isArray(saved.visitedIds)) state.visitedIds = saved.visitedIds;
+            if (typeof saved.activeZone === `string` && ZONES[saved.activeZone]) state.activeZone = saved.activeZone;
+            if (typeof saved.activeUbikeRoute === `string` && UBIKE_ROUTES[saved.activeUbikeRoute]) state.activeUbikeRoute = saved.activeUbikeRoute;
+            if (typeof saved.activeView === `string`) state.activeView = saved.activeView;
+          }
+        } catch (err) {
+          // Proceed with clean default state
+        }
+      }
+
+      updateSavedCounters();
+      selectZone(state.activeZone);
+      selectUbikeRoute(state.activeUbikeRoute);
+      switchView(state.activeView);
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
